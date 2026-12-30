@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "XHS Minimal Search",
+  "version": "0.1.0",
+  "description": "最小可用的小红书搜索插件 — 在 Service Worker 控制台输入关键字触发搜索,格式化输出结果。",
+  "permissions": ["tabs", "scripting"],
+  "host_permissions": [
+    "https://www.xiaohongshu.com/*",
+    "https://edith.xiaohongshu.com/*"
+  ],
+  "background": {
+    "service_worker": "background/sw.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.xiaohongshu.com/*"],
+      "js": ["content/relay.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.xiaohongshu.com/*"],
+      "js": ["main/sniffer.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    }
+  ]
+}
